@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Оплата не прошла</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 80px;
+            background-color: #f0f5f7;
+        }
+        h1 {
+            color: #333;
+            font-size: 36px;
+            margin-bottom: 50px;
+        }
+        .error-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #f44336; /* красный круг */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: popIn 0.6s ease-out forwards;
+        }
+        .error-circle::after {
+            content: '✖️'; /* крестик */
+            color: white;
+            font-size: 50px;
+            transform: scale(0);
+            animation: checkPop 0.6s 0.3s forwards;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        @keyframes checkPop {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        p {
+            margin-top: 30px;
+            font-size: 20px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <h1>Оплата не прошла</h1>
+    <div class="error-circle"></div>
+    <p>Повторите попытку или попробуйте позже</p>
+</body>
+</html>
